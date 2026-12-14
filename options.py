@@ -1,4 +1,3 @@
-"""Arguments for one dataset and the fixed B0 + 0.10 ranking-loss model."""
 import argparse
 from pathlib import Path
 
@@ -7,7 +6,7 @@ def set_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dataset', '--train_dataset', dest='train_dataset',
                         choices=('live', 'csiq', 'tid2013', 'kadid10k'), required=True)
-    parser.add_argument('--data_root', default='/home1/lsj/IQA/data')
+    parser.add_argument('--data_root', default='/home1/IQA/data')
     parser.add_argument('--dataset_root', help='Override the selected dataset directory.')
     parser.add_argument('--label_file', help='Override the native subjective-label file.')
     seeds = parser.add_mutually_exclusive_group()
@@ -18,7 +17,6 @@ def set_args(argv=None):
     parser.add_argument('--batch_size', type=int, default=32)
     parser.add_argument('--lr', type=float, default=8e-4, help='Effective Adam learning rate.')
     parser.add_argument('--weight_decay', type=float, default=5e-4)
-    parser.add_argument('--update_opt_epoch', type=int, default=300)
     parser.add_argument('--patch_size', type=int, default=224)
     parser.add_argument('--self_patch_num', type=int, default=5)
     parser.add_argument('--train_patch_num', type=int, default=1)
@@ -37,7 +35,7 @@ def set_args(argv=None):
     del args.seed
     if len(set(args.seeds)) != len(args.seeds) or any(seed < 0 or seed >= 2**32 for seed in args.seeds):
         parser.error('Seeds must be distinct integers in [0, 2**32).')
-    for name in ('epochs', 'batch_size', 'update_opt_epoch', 'patch_size', 'self_patch_num',
+    for name in ('epochs', 'batch_size', 'patch_size', 'self_patch_num',
                  'train_patch_num', 'test_patch_num', 'regression_max_nfev'):
         if getattr(args, name) <= 0:
             parser.error('--%s must be positive.' % name)

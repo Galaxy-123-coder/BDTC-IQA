@@ -1,1 +1,5 @@
 /train.py
+.idea/
+__pycache__/
+*.pyc
+*.pyo
