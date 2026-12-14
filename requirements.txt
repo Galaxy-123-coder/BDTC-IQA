@@ -1,0 +1,6 @@
+torch>=1.13
+torchvision>=0.14
+numpy>=1.21
+scipy>=1.7
+Pillow>=9
+openpyxl>=3
